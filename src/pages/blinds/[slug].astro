@@ -1,0 +1,6 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+import { SERVICES } from "../../data/services";
+export const getStaticPaths = () => SERVICES.filter((s) => s.group === "blinds").map((s) => ({ params: { slug: s.path.split("/")[2] }, props: { s } }));
+---
+<ServicePage s={Astro.props.s} />

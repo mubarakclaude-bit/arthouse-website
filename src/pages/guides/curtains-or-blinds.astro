@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const title = "Curtains or Blinds? A Room by Room Guide | Arthouse", description = "Curtains or blinds for a Kerala home? Compare light, privacy, space, cleaning and cost, then see what works in the bedroom, living room and kitchen.";
+const schema = [{ "@type": "Article", headline: "Curtains or blinds: how to choose, room by room", description, image: abs("/og.jpg"), author: { "@id": abs("/#shop") }, publisher: { "@id": abs("/#shop") }, mainEntityOfPage: abs("/guides/curtains-or-blinds/"), datePublished: "2026-12-26", dateModified: "2026-12-26" }];
+const head = ["", "Curtains", "Blinds"];
+const rows = [["Look", "Soft, fills the wall", "Neat, stays at the window"], ["Space", "Needs room at the sides", "Needs very little"], ["Light control", "Open, closed or layered", "Fine control with slats or bands"], ["Cleaning", "Wash or dry clean", "Dust or wipe"], ["Furniture below", "Gets in the way", "No problem"], ["Priced by", "Running foot, plus cloth", "Square foot"]];
+---
+<Base title={title} description={description} trail={[["Guides", "/guides/"], ["Curtains or blinds?", "/guides/curtains-or-blinds/"]]} schema={schema}>
+  <div class="wrap lead one"><div><h1>Curtains or blinds: how to choose, room by room</h1><p class="intro">Choose curtains where you want softness and have clear floor space. Choose blinds where furniture, water or a narrow wall gets in the way. In bedrooms and living rooms, using both often works best.</p></div></div>
+  <section class="wrap"><h2>The main differences</h2><div class="scroll"><table><thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((r) => <tr>{r.map((c, i) => i ? <td data-l={head[i]}>{c}</td> : <th scope="row">{c}</th>)}</tr>)}</tbody></table></div></section>
+  <div class="wrap read"><article>
+    <section><h2>Bedroom</h2><p>Sleep comes first. A floor length <a href="/curtains/blackout-curtains/">blackout or dimout curtain</a> closes off the most light. If the bed stands against the window, use a <a href="/blinds/roman-blinds/">Roman blind</a> above the headboard and curtains on the other windows in the same cloth.</p></section>
+    <section><h2>Living room</h2><p>Large windows look best with <a href="/curtains/ripple-fold-curtains/">ripple fold</a> or <a href="/curtains/pleated-curtains/">pleated curtains</a> and a <a href="/curtains/sheer-curtains/">sheer</a> behind them. For a small side window in the same room, a <a href="/blinds/zebra-blinds/">zebra blind</a> keeps things light.</p></section>
+    <section><h2>Kitchen and work area</h2><p>Cloth holds oil and smells. Use a <a href="/blinds/venetian-blinds/">Venetian blind</a> that wipes clean, and keep it away from the stove.</p></section>
+    <section><h2>Study and office</h2><p>Glare on the screen is the usual problem. <a href="/blinds/roller-blinds/">Roller</a>, zebra and <a href="/blinds/vertical-blinds/">vertical blinds</a> all deal with it. Vertical blinds are the easiest on wide glass.</p></section>
+    <section><h2>Balcony and sit-out</h2><p>Indoor curtains do not last in rain. A <a href="/curtains/pvc-outdoor-curtains/">PVC outdoor curtain</a> is made for it.</p></section>
+    <section><h2>When to use both</h2><p>Put a blackout roller blind close to the glass and a sheer or light curtain in front. You get a dark room at night and a soft one in the day, without a heavy curtain.</p></section>
+  </article></div>
+</Base>

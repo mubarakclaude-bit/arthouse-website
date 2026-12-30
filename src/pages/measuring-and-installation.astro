@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { wa } from "../data/site";
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const description = "Curtain and blind measuring and installation in Kozhikode by Arthouse. What we check at your home, what the estimate shows and how to prepare for fitting.";
+const schema = [{ "@type": "Service", name: "Curtain and blind measuring and installation", serviceType: "Curtain installation", description, url: abs("/measuring-and-installation/"), provider: { "@id": abs("/#shop") }, areaServed: { "@type": "City", name: "Kozhikode", alternateName: "Calicut" } }];
+const faqs: [string, string][] = [
+  ["Do you charge for measuring and installation?", "Installation is listed as its own line in your estimate. Ask about the measuring visit when you book it, since it can depend on the place and the size of the job."],
+  ["How do payments work?", "You get a bill for each amount you pay, whether it is an advance, a part payment or the final balance. We confirm the advance with you when you agree the estimate."],
+  ["When should I call you if my house is under construction?", "Before the false ceiling and wiring are finished. Recesses, pelmets and power points for motors are far easier to plan then."],
+];
+---
+<Base title="Curtain Installation & Measuring in Kozhikode | Arthouse" description={description} trail={[["Measuring and installation", "/measuring-and-installation/"]]} schema={schema}>
+  <div class="wrap lead one"><div><h1>Curtain measuring and installation in Kozhikode</h1><p class="intro">Good cloth looks poor if the track is a little off. We measure at site, make to that size and fit it ourselves.</p><p class="acts"><a class="btn" href={wa("Hello Arthouse, I would like to book a visit to measure my windows. My place is: ")} rel="noopener">Book a measuring visit</a></p></div></div>
+  <section class="wrap how"><h2>How a job runs</h2><ol><li><h3>Enquiry</h3><p>Tell us your place, the number of windows and what you have in mind.</p></li><li><h3>Measuring</h3><p>We measure each window at site, and agree the style with you room by room.</p></li><li><h3>Estimate</h3><p>You see every item with its quantity and price before you decide.</p></li><li><h3>Fitting</h3><p>We make the order, agree a day, fit it and show you how it works.</p></li></ol></section>
+  <div class="wrap read"><article>
+    <section><h2>What we check at your home</h2><ul><li>Width and height at more than one point, because walls are rarely perfectly square</li><li>What the track will be fixed to: concrete, brick, timber or false ceiling</li><li>Depth of the window frame, for blinds that sit inside it</li><li>Grilles, handles, switches and air conditioners that could be in the way</li><li>The nearest power point, if you want a motor</li></ul></section>
+    <section><h2>What the estimate shows</h2><p>Curtains are measured by the running foot of width, and their cloth by the metre. Blinds are measured by the square foot. Tracks, motors, remotes and installation each have their own line, so you can see what changes if you pick another style.</p></section>
+    <section><h2>Getting ready for fitting day</h2><ul><li>Finish painting and let the walls dry</li><li>Move beds, sofas and tables away from the windows</li><li>Take down old curtains if you want to keep them</li><li>Tell us about pipes or wires hidden near the window</li></ul></section>
+    <section><h2>Want to send sizes yourself?</h2><p>For a first estimate, rough sizes are enough. Follow <a href="/guides/how-to-measure-windows/">how to measure your windows</a> and send them from the <a href="/contact/">contact page</a>. We take exact sizes before anything is made.</p></section>
+  </article></div>
+  <Faq items={faqs} title="Questions about measuring and fitting" />
+</Base>

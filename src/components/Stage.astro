@@ -1,0 +1,29 @@
+---
+import { STORY, COLOURS } from "../data/story";
+import { SERVICES } from "../data/services";
+import { ENDS, SHOW } from "../data/kinds";
+import { wa } from "../data/site";
+const opts = SERVICES.map((s) => ({ k: s.kind, n: s.name, p: s.path, o: SHOW[s.kind].open, e: ENDS[s.kind] }));
+---
+<section class="stage" id="stage">
+  <div class="view"><img src="/room/home.webp" alt="" width="1600" height="950" fetchpriority="high" /><canvas aria-hidden="true"></canvas><p class="hand" id="hand" aria-hidden="true"></p></div>
+  <div class="story">
+    <div class="beat first"><div class="say"><h1>Curtains and blinds in Kozhikode, made for your windows</h1><p>Arthouse stitches, supplies and fits. Scroll to open the curtain.</p><p class="acts"><a class="btn white" href={wa("Hello Arthouse, I would like to ask about curtains and blinds.")} rel="noopener">Ask on WhatsApp</a><a class="more" href="#dress">Dress a window</a></p></div></div>
+    {STORY.map((s) => <article class="beat"><div class="say"><p class="time">{s.time}</p><h2>{s.h}</h2><p>{s.p}</p><p><a class="more" href={s.to}>{s.link}</a></p></div></article>)}
+    <div class="beat play" id="dress">
+      <div class="say"><h2>Dress the window yourself</h2><p><a class="more" id="d-read" href="/curtains/ripple-fold-curtains/">More about ripple fold curtains</a></p></div>
+      <form class="tools" aria-label="Dress the window">
+        <label class="pick"><span class="vh">Curtain or blind</span><select id="d-kind">{["curtains", "blinds", "service"].map((g) => <optgroup label={g === "service" ? "Motorised" : g[0].toUpperCase() + g.slice(1)}>{SERVICES.filter((s) => s.group === g).map((s) => <option value={s.kind} selected={s.kind === "ripple"}>{s.name}</option>)}</optgroup>)}</select></label>
+        <a class="btn" id="d-ask" href={wa("Hello Arthouse, I would like to know more about ripple fold curtains.")} rel="noopener">Ask about it</a>
+        <fieldset class="cols"><legend class="vh">Colour</legend>{COLOURS.map(([n, c], i) => <label title={n}><input type="radio" name="colour" value={c} checked={i === 0} aria-label={n} /><i style={`background:${c}`}></i></label>)}</fieldset>
+        <label class="slide"><span id="d-shut">Closed</span><input id="d-open" type="range" min="0" max="100" value="50" aria-label="Open or close" /><span id="d-end">Open</span></label>
+        <label class="slide"><span>Time</span><input id="d-hour" type="range" min="6" max="21.5" step="0.05" value="10" aria-label="Time of day" /><output id="d-time">10:00 am</output></label>
+      </form>
+    </div>
+  </div>
+  <script type="application/json" id="d-data" is:inline set:html={JSON.stringify(opts)} />
+</section>
+<script>
+  import { start } from "../scene/home";
+  start();
+</script>

@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+import { SERVICES } from "../data/services";
+---
+<Base title="Contact Arthouse, Curtain Shop in Pallikandy, Kozhikode" description="Visit Arthouse opposite the Government Health Centre, Pallikandy, Kozhikode 673003. Open Monday to Saturday, 10 am to 6 pm. Call or WhatsApp +91 96331 89600." trail={[["Contact", "/contact/"]]}>
+  <div class="wrap lead contact"><div><h1>Visit, call or send your window sizes</h1>
+    <dl class="facts"><div><dt>Shop</dt><dd>{SITE.street}, {SITE.city}, {SITE.region} {SITE.pin}<br /><a href={SITE.map} rel="noopener">Open in Google Maps</a></dd></div><div><dt>Phone and WhatsApp</dt><dd><a href={`tel:${SITE.tel}`}>{SITE.phone}</a></dd></div><div><dt>Open</dt><dd>{SITE.hours}<br />{SITE.closed}</dd></div><div><dt>Instagram</dt><dd><a href={SITE.instagram} rel="noopener">@arthouse_for_you</a></dd></div></dl></div>
+    <form id="sizes" data-wa={SITE.wa}><h2>Send window sizes</h2><p>This opens WhatsApp with your message ready. Nothing is sent until you press send there.</p>
+      <div class="two"><label>Your name<input name="name" autocomplete="name" /></label><label>Place<input name="place" autocomplete="address-level2" placeholder="Town or area" /></label></div>
+      <fieldset class="unit"><legend>Sizes are in</legend><label><input type="radio" name="unit" value="inches" checked /> Inches</label><label><input type="radio" name="unit" value="cm" /> Centimetres</label></fieldset>
+      <div id="rows"></div><button type="button" class="add" id="add">Add another window</button>
+      <label>Anything else<textarea name="note" rows="3"></textarea></label>
+      <p class="err" id="err" role="alert"></p><button class="btn" type="submit">Continue on WhatsApp</button>
+      <noscript><p>The form needs JavaScript. Please message us on WhatsApp at {SITE.phone}.</p></noscript></form></div>
+  <template id="row"><fieldset class="row"><legend></legend><label>Room<input data-f="room" placeholder="Bedroom" /></label><label>Type<select data-f="type"><option>Not sure yet</option>{SERVICES.map((s) => <option>{s.name}</option>)}</select></label><label>Width<input data-f="w" inputmode="decimal" /></label><label>Height<input data-f="h" inputmode="decimal" /></label><button type="button" class="rm">Remove</button></fieldset></template>
+</Base>
+<script>
+  const form = document.getElementById("sizes") as HTMLFormElement, rows = document.getElementById("rows")!, tpl = document.getElementById("row") as HTMLTemplateElement, err = document.getElementById("err")!;
+  const number = () => [...rows.children].forEach((r, i) => { r.querySelector("legend")!.textContent = `Window ${i + 1}`; (r.querySelector(".rm") as HTMLElement).hidden = rows.children.length === 1; });
+  const add = (focus = false) => { rows.append(tpl.content.cloneNode(true)); number(); if (focus) (rows.lastElementChild!.querySelector("input") as HTMLElement).focus(); };
+  add();
+  document.getElementById("add")!.addEventListener("click", () => add(true));
+  rows.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest(".rm"); if (b) { b.closest(".row")!.remove(); number(); } });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault(); err.textContent = "";
+    const d = new FormData(form), get = (k: string) => String(d.get(k) ?? "").trim(), out = ["Hello Arthouse, I would like an estimate."];
+    if (get("name")) out.push(`Name: ${get("name")}`);
+    if (get("place")) out.push(`Place: ${get("place")}`);
+    for (const [i, r] of [...rows.children].entries()) {
+      const f = (k: string) => (r.querySelector(`[data-f=${k}]`) as HTMLInputElement);
+      const w = f("w").value.trim(), h = f("h").value.trim();
+      for (const [k, v] of [["w", w], ["h", h]]) if (v && !(Number(v) > 0)) { err.textContent = `Window ${i + 1}: write the size as a number, such as 48 or 48.5.`; f(k).focus(); return; }
+      if (!!w !== !!h) { err.textContent = `Window ${i + 1}: add both the width and the height, or leave both empty.`; f(w ? "h" : "w").focus(); return; }
+      out.push(`${i + 1}. ${f("room").value.trim() || "Window"}: ${f("type").value}${w ? `, ${w} x ${h} ${get("unit")} (width x height)` : ", size to be measured"}`);
+    }
+    if (get("note")) out.push(get("note"));
+    location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(out.join("\n"))}`;
+  });
+</script>

@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import RoomHero from "./RoomHero.astro";
+import Photo from "./Photo.astro";
+import Faq from "./Faq.astro";
+import Types from "./Types.astro";
+import { NAMES, byPath, type Service } from "../data/services";
+interface Props { s: Service }
+const { s } = Astro.props;
+const parent: [string, string][] = s.group === "curtains" ? [["Curtains", "/curtains/"]] : s.group === "blinds" ? [["Blinds", "/blinds/"]] : [];
+const low = s.name.replace(/^(?!Roman|Venetian)[A-Z](?=[a-z])/, (c) => c.toLowerCase());
+const ask = `Hello Arthouse, I would like to know more about ${low} for my windows.`;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const schema = [{ "@type": "Service", "@id": abs(s.path + "#service"), name: s.name, serviceType: s.name, description: s.description, url: abs(s.path), provider: { "@id": abs("/#shop") }, areaServed: { "@type": "City", name: "Kozhikode", alternateName: "Calicut" } }];
+const drawn = s.related.filter((p) => byPath(p)), plain = [...new Set([...s.related.filter((p) => !byPath(p)), "/curtain-and-blind-prices/", s.group === "curtains" ? "/curtain-stitching/" : "/measuring-and-installation/", "/guides/window-problems/"])];
+---
+<Base title={s.title} description={s.description} trail={[...parent, [s.name, s.path]]} schema={schema} ask={ask}>
+  <RoomHero s={s} ask={ask} />
+  {s.photos && <section class="wrap"><h2>Fitted by Arthouse</h2><div class="shots">{s.photos.map((p) => <Photo name={p} caption sizes="(max-width:700px) 92vw, 560px" />)}</div></section>}
+  <div class="wrap read">
+    <article>{s.sections.map((x) => <section><h2>{x.h}</h2>{x.p.map((t) => <p>{t}</p>)}{x.list && <ul>{x.list.map((l) => <li>{l}</li>)}</ul>}</section>)}</article>
+    <aside><h2>Good for</h2><ul class="yes">{s.good.map((g) => <li>{g}</li>)}</ul><h2>Think about</h2><ul class="hm">{s.think.map((g) => <li>{g}</li>)}</ul></aside>
+  </div>
+  <Faq items={s.faqs} title={`Questions about ${low}`} />
+  <section class="wrap"><h2>Compare with</h2><Types list={drawn} />{plain.length > 0 && <p class="also">Also useful: {plain.map((p, i) => <>{i > 0 && ", "}<a href={p}>{NAMES[p]}</a></>)}</p>}</section>
+</Base>

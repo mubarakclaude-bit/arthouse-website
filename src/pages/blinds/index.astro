@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import Types from "../../components/Types.astro";
+import Photo from "../../components/Photo.astro";
+import Faq from "../../components/Faq.astro";
+import { SERVICES } from "../../data/services";
+const list = SERVICES.filter((s) => s.group === "blinds").map((s) => s.path);
+const rows = [["Roman", "Lifts in folds", "Good, more with blackout cloth", "Bedrooms, studies"], ["Zebra", "Bands slide past each other", "Medium", "Living rooms, stairs"], ["Roller", "Rolls up", "High, in blackout material", "TV rooms, offices"], ["Venetian", "Slats tilt", "Medium", "Kitchens, offices"], ["Wooden", "Wide slats tilt", "Medium", "Living rooms, studies"], ["Vertical", "Strips turn and slide", "Medium", "Offices, sliding doors"]];
+const head = ["Type", "How it moves", "Darkness", "Best for"];
+const faqs: [string, string][] = [
+  ["Which blinds are best for a bedroom?", "A Roman blind with dimout or blackout cloth gives softness, and a blackout roller blind gives the most darkness. Zebra blinds suit bedrooms that do not need to be fully dark."],
+  ["Which blinds block the most light?", "Roller blinds in blackout material, fitted outside the frame so that they overlap the wall."],
+  ["Which blinds are easiest to clean?", "Roller and Venetian blinds can be wiped. Roman blinds are cloth, so dust them and ask us about washing the material you choose."],
+];
+---
+<Base title="Window Blinds in Kozhikode (Calicut) | Arthouse" description="Compare Roman, zebra, roller blackout, Venetian, wooden and vertical blinds, made to your window size at Arthouse in Pallikandy, Kozhikode." trail={[["Blinds", "/blinds/"]]}>
+  <div class="wrap lead photo"><div><h1>Window blinds in Kozhikode, made to size</h1><p class="intro">We supply and fit blinds in Kozhikode (Calicut). They sit close to the glass and leave the floor free. The main difference between them is how they move, because that decides how you control light and privacy.</p></div><Photo name="roman-blinds-corner-windows" eager caption /></div>
+  <section class="wrap"><h2>Types of blinds</h2><Types list={list} /></section>
+  <section class="wrap"><h2>Compare blinds</h2><div class="scroll"><table><thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((r) => <tr>{r.map((c, i) => i ? <td data-l={head[i]}>{c}</td> : <th scope="row">{c}</th>)}</tr>)}</tbody></table></div><p class="also">Not sure? Read <a href="/guides/curtains-or-blinds/">curtains or blinds: how to choose</a>, or see <a href="/curtain-and-blind-prices/">how blinds are priced</a>.</p></section>
+  <Faq items={faqs} title="Questions about blinds" />
+</Base>

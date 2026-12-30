@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import Stage from "../components/Stage.astro";
+import Types from "../components/Types.astro";
+import Faq from "../components/Faq.astro";
+import { SERVICES } from "../data/services";
+const paths = (g: string) => SERVICES.filter((s) => s.group === g).map((s) => s.path);
+const needs: [string, string, [string, string][]][] = [
+  ["A dark room to sleep in", "Cloth that blocks light, hung wide and to the floor.", [["Blackout curtains", "/curtains/blackout-curtains/"], ["Roller blackout blinds", "/blinds/roller-blinds/"]]],
+  ["Daylight, without being seen", "Something that softens the view in the day.", [["Sheer curtains", "/curtains/sheer-curtains/"], ["Zebra blinds", "/blinds/zebra-blinds/"]]],
+  ["A window behind a bed or desk", "A covering that lifts straight up and stays inside the frame.", [["Roman blinds", "/blinds/roman-blinds/"], ["Roller blinds", "/blinds/roller-blinds/"]]],
+  ["A kitchen or work area", "A surface you can wipe, with air still moving.", [["Venetian blinds", "/blinds/venetian-blinds/"]]],
+  ["Rain coming into the balcony", "A sheet that does not soak up water.", [["PVC outdoor curtains", "/curtains/pvc-outdoor-curtains/"]]],
+  ["A tall or very wide window", "Tracks that run smoothly, by hand or by remote.", [["Ripple fold curtains", "/curtains/ripple-fold-curtains/"], ["Motorised curtains", "/motorised-curtains/"]]],
+  ["An office or clinic", "Less glare on screens and a tidy row of windows.", [["Vertical blinds", "/blinds/vertical-blinds/"], ["Roller blinds", "/blinds/roller-blinds/"]]],
+];
+const faqs: [string, string][] = [
+  ["Where is Arthouse in Kozhikode?", "We are in Pallikandy, opposite the Government Health Centre, Kozhikode 673003. The shop is open Monday to Saturday from 10 am to 6 pm and closed on Sunday."],
+  ["Do you come home to measure?", "Yes, we take measurements at site. Send your place and the number of windows on WhatsApp or by phone, and we will agree a time and tell you about any visit charge."],
+  ["How is the price worked out?", "Curtains are priced by the running foot of window width, with the cloth added by the metre. Blinds are priced by the square foot. Tracks, motors and installation are listed separately in your estimate."],
+  ["Should I choose curtains or blinds?", "Curtains add softness and suit bedrooms and living rooms. Blinds take less space and suit kitchens, studies and windows with furniture below. Many homes use both."],
+];
+---
+<Base title="Curtains & Blinds Shop in Kozhikode (Calicut) | Arthouse" description="Arthouse makes and fits curtains, blinds and motorised tracks in Kozhikode (Calicut). See every type, compare them and visit the shop in Pallikandy.">
+  <Stage />
+  <section class="wrap"><h2>Curtains</h2><p class="sub">Stitched to your window, in cloth you choose at our shop in Kozhikode (Calicut).</p><Types list={paths("curtains")} /></section>
+  <section class="wrap"><h2>Blinds</h2><p class="sub">Slimmer than curtains, and easier to live with near furniture.</p><Types list={paths("blinds")} /></section>
+  <section class="wrap needs"><h2>Start with what the room needs</h2><dl>{needs.map(([a, b, l]) => <div><dt>{a}</dt><dd><p>{b}</p><span>{l.map(([n, p]) => <a class="more" href={p}>{n}</a>)}</span></dd></div>)}</dl><p class="also"><a class="more" href="/guides/window-problems/">More window problems, solved</a></p></section>
+  <section class="wrap how"><h2>From first message to fitted curtain</h2>
+    <ol><li><h3>Tell us about the windows</h3><p>Send photos and rough sizes, or walk in to the shop.</p></li><li><h3>We measure</h3><p>We take exact sizes at site and check walls, frames and power points.</p></li><li><h3>You get an estimate</h3><p>Each curtain, cloth, track and motor is listed with its price.</p></li><li><h3>We make and fit</h3><p>Your curtains are stitched to size, then fitted at your place.</p></li></ol>
+    <p><a class="more" href="/measuring-and-installation/">How measuring and installation work</a></p><p><a class="more" href="/curtain-stitching/">About our curtain stitching</a></p><p><a class="more" href="/curtain-and-blind-prices/">How prices are worked out</a></p></section>
+  <section class="wrap"><h2>Some of our work</h2><div class="shots three"><Photo name="roman-blinds-corner-windows" caption /><Photo name="pleated-curtains-grey-bedroom" caption /><Photo name="zebra-blind-white-bedroom" caption /></div><p><a class="more" href="/our-work/">See all photos</a></p></section>
+  <Faq items={faqs} />
+</Base>

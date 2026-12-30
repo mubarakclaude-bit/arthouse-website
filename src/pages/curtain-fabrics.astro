@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import Faq from "../components/Faq.astro";
+const cloth: [string, string, string, string][] = [
+  ["Nets and sheers", "See-through", "Daylight with softened views. Plain nets, cotton sheers, and smooth liquid and crystal sheers.", "sheer"],
+  ["Plain and textured cloth", "Everyday", "The widest choice of colours and weaves, for living rooms and bedrooms that do not need full darkness.", "plain"],
+  ["Dimout", "Cuts most light", "Softens strong sun and street light, and still hangs like ordinary cloth.", "dim"],
+  ["Pure blackout", "Stops light", "Made to keep light from passing through. For TV rooms and daytime sleep.", "black"],
+  ["Velvet", "Heavy and rich", "Deep colour and a soft surface that drapes in full folds. Needs a strong track.", "velvet"],
+  ["Lining", "A layer behind", "Protects the main cloth from sun, adds body and helps it hang well.", "lining"],
+];
+const faqs: [string, string][] = [
+  ["Which curtain fabric is best for Kerala homes?", "For daily use, choose medium-weight cloth that washes well and does not hold damp. Use dimout on windows that face west, and keep velvet for rooms that stay dry and aired."],
+  ["Can I see the fabrics before I order?", "Yes. Visit the shop in Pallikandy to see and feel the samples. If you can, bring a photo of the room and a cushion or paint shade to match."],
+  ["How is curtain cloth sold?", "By the metre. We work out how much your windows need from the measurements and list it in the estimate."],
+];
+---
+<Base title="Curtain Fabrics in Kozhikode | Arthouse" description="Curtain cloth in Kozhikode: nets, sheers, dimout, pure blackout, velvet and lining. How each one handles light and which room it suits. See samples in store." trail={[["Curtain fabrics", "/curtain-fabrics/"]]}>
+  <div class="wrap lead photo"><div><h1>Curtain fabrics in Kozhikode</h1><p class="intro">We keep around fifty curtain cloths, from thin nets to velvet. Decide first how much light you want to let in. That narrows the choice before you look at a single colour.</p></div><Photo name="curtains-dressing-mirror" eager caption /></div>
+  <section class="wrap"><h2>Six kinds of cloth</h2><ul class="cloths">{cloth.map(([n, k, d, c]) => <li><i class={c} aria-hidden="true"></i><h3>{n}</h3><strong>{k}</strong><p>{d}</p></li>)}</ul></section>
+  <div class="wrap read"><article>
+    <section><h2>Look at the sample the right way</h2><p>Hold the cloth up against daylight, not flat on a counter. You will see how much light comes through and how the colour changes. Then let it hang from your hand to see how it falls.</p><p>Shop light and home light are different. If two shades are close, ask for a photo of each near a window.</p></section>
+    <section><h2>Match the cloth to the style</h2><p><a href="/curtains/pleated-curtains/">Pleated curtains</a> like cloth with body. <a href="/curtains/ripple-fold-curtains/">Ripple fold</a> needs cloth that falls easily. <a href="/blinds/roman-blinds/">Roman blinds</a> look neatest in plain or small patterns, because large prints break at every fold.</p></section>
+    <section><h2>Sun, dust and damp</h2><p>Strong sun fades any cloth in time, so a lining is worth adding on bright windows. Near a main road, choose cloth you can wash often. In the monsoon, open the curtains on dry days so that air reaches the folds. See <a href="/guides/curtain-care-kerala/">washing and monsoon care</a>.</p></section>
+  </article></div>
+  <Faq items={faqs} title="Questions about fabrics" />
+</Base>

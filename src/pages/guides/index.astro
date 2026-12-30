@@ -1,0 +1,9 @@
+---
+import Base from "../../layouts/Base.astro";
+import { TOPICS } from "../../data/topics";
+const more = [...TOPICS.filter((t) => t.guide), TOPICS.find((t) => t.path === "/curtain-and-blind-prices/")!];
+---
+<Base title="Curtain & Blind Guides for Kerala Homes | Arthouse" description="Short, practical guides from Arthouse, Kozhikode: how to measure your windows and how to choose between curtains and blinds, room by room." trail={[["Guides", "/guides/"]]}>
+  <div class="wrap lead one"><div><h1>Guides for choosing and measuring</h1><p class="intro">Short reads that answer most of what people ask us before they order.</p></div></div>
+  <div class="wrap glist"><a href="/guides/curtains-or-blinds/"><h2>Curtains or blinds?</h2><p>Room by room advice, including where it makes sense to use both.</p></a><a href="/guides/how-to-measure-windows/"><h2>How to measure your windows</h2><p>What to measure for curtains, for blinds inside the frame and for blinds outside it.</p></a>{more.map((t) => <a href={t.path}><h2>{t.name}</h2><p>{t.card}</p></a>)}</div>
+</Base>

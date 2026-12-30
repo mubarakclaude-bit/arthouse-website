@@ -1,0 +1,6 @@
+---
+import { SERVICES } from "../data/services";
+interface Props { list: string[] }
+const items = Astro.props.list.map((p) => SERVICES.find((s) => s.path === p)!).filter(Boolean);
+---
+<ul class="types">{items.map((s) => <li><a href={s.path}><img src={`/room/${s.kind}.webp`} alt={`${s.name} on a window in a room facing the sea`} width="800" height="600" loading="lazy" decoding="async" /><h3>{s.name}</h3><p>{s.line}</p></a></li>)}</ul>

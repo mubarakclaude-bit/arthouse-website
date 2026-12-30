@@ -1,0 +1,85 @@
+---
+import "@fontsource-variable/urbanist/wght.css";
+import "@fontsource-variable/figtree/wght.css";
+import heads from "@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2?url";
+import text from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
+import "../styles/site.css";
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import { SITE, wa } from "../data/site";
+import { SERVICES } from "../data/services";
+interface Props { title: string; description: string; trail?: [string, string][]; schema?: object[]; ask?: string; noindex?: boolean }
+const { title, description, trail = [], schema = [], ask = "Hello Arthouse, I would like to ask about curtains and blinds.", noindex } = Astro.props;
+const live = Astro.site;
+const url = live ? new URL(Astro.url.pathname, live).href : undefined;
+const abs = (p: string) => (live ? new URL(p, live).href : p);
+const shop = {
+  "@type": "HomeGoodsStore", "@id": abs("/#shop"), name: SITE.name, slogan: SITE.tagline,
+  description: "Curtain and blind shop in Pallikandy, Kozhikode. Curtains stitched to your window size, blinds, motorised tracks, measuring and fitting.",
+  url: abs("/"), telephone: SITE.tel, image: abs("/og.jpg"), logo: abs("/icon-512.png"),
+  address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.pin, addressCountry: "IN" },
+  geo: { "@type": "GeoCoordinates", latitude: SITE.lat, longitude: SITE.lng }, hasMap: SITE.map, sameAs: [SITE.instagram],
+  areaServed: { "@type": "City", name: "Kozhikode", alternateName: "Calicut" },
+  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "18:00" }],
+};
+const crumbs = trail.length ? [{ "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ...trail].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(p) })) }] : [];
+const graph = { "@context": "https://schema.org", "@graph": [shop, { "@type": "WebSite", "@id": abs("/#site"), url: abs("/"), name: SITE.name, inLanguage: "en-IN", publisher: { "@id": abs("/#shop") } }, ...crumbs, ...schema] };
+const nav: [string, string][] = [["Curtains", "/curtains/"], ["Blinds", "/blinds/"], ["Motorised", "/motorised-curtains/"], ["Fabrics", "/curtain-fabrics/"], ["Our work", "/our-work/"], ["Guides", "/guides/"], ["Contact", "/contact/"]];
+const here = Astro.url.pathname;
+const col = (g: string) => SERVICES.filter((s) => s.group === g);
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {[heads, text].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={!live || noindex ? "noindex" : "index, follow, max-image-preview:large"} />
+  {url && !noindex && <link rel="canonical" href={url} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {url && <meta property="og:url" content={url} />}
+  <meta property="og:image" content={abs("/og.jpg")} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, "\\u003c")} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class:list={["top", here === "/" && "clear dim"]}>
+    <div class="wrap bar">
+      <a class="logo" href="/" aria-label="Arthouse home"><Image src={logo} alt="Arthouse" width={280} loading="eager" /></a>
+      <nav class="menu" aria-label="Main">{nav.map(([n, p]) => <a href={p} aria-current={here.startsWith(p) ? "page" : undefined}>{n}</a>)}</nav>
+      <a class="ask" href={wa(ask)} rel="noopener">WhatsApp</a>
+      <details class="mob"><summary>Menu</summary><nav aria-label="Mobile">{nav.map(([n, p]) => <a href={p}>{n}</a>)}<a href={`tel:${SITE.tel}`}>Call {SITE.phone}</a></nav></details>
+    </div>
+  </header>
+  <main id="main">
+    {trail.length > 0 && <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{trail.map(([n, p], i) => i === trail.length - 1 ? <span aria-current="page">{n}</span> : <a href={p}>{n}</a>)}</nav>}
+    <slot />
+  </main>
+  <section class="visit"><div class="wrap visit-in">
+    <h2>See the cloth in your hand</h2>
+    <p>Bring your window sizes, or a photo of the room. You can compare samples at the shop and ask for an estimate.</p>
+    <p class="acts"><a class="btn" href={wa(ask)} rel="noopener">Message on WhatsApp</a><a class="more" href={SITE.map} rel="noopener">Get directions</a></p>
+    <address><div><span>{SITE.street},</span> <span>{SITE.city} ({SITE.alt}) {SITE.pin}</span></div><div><span>{SITE.hours}.</span> <span>{SITE.closed}.</span></div><div><a href={`tel:${SITE.tel}`}>{SITE.phone}</a></div></address>
+  </div></section>
+  <footer class="wrap foot">
+    <div class="brand"><Image src={logo} alt="" width={220} loading="eager" /><p>{SITE.tagline}</p><p><a href={SITE.instagram} rel="noopener">Instagram</a></p></div>
+    <div><h2>Curtains</h2><ul><li><a href="/curtains/">All curtains</a></li>{col("curtains").map((s) => <li><a href={s.path}>{s.name}</a></li>)}</ul></div>
+    <div><h2>Blinds</h2><ul><li><a href="/blinds/">All blinds</a></li>{col("blinds").map((s) => <li><a href={s.path}>{s.name}</a></li>)}</ul></div>
+    <div class="help"><h2>Services and help</h2><ul><li><a href="/motorised-curtains/">Motorised curtains</a></li><li><a href="/curtain-fabrics/">Curtain fabrics</a></li><li><a href="/curtain-stitching/">Curtain stitching</a></li><li><a href="/measuring-and-installation/">Measuring and installation</a></li><li><a href="/curtain-and-blind-prices/">Curtain and blind prices</a></li><li><a href="/our-work/">Our work</a></li><li><a href="/guides/">Guides</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+  </footer>
+  <div class="dock"><a href={`tel:${SITE.tel}`}>Call</a><a href={wa(ask)} rel="noopener">WhatsApp</a></div>
+</body>
+</html>

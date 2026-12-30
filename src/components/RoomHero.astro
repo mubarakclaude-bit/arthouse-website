@@ -1,0 +1,22 @@
+---
+import { COLOURS } from "../data/story";
+import { ENDS, SHOW } from "../data/kinds";
+import { wa, SITE } from "../data/site";
+import type { Service } from "../data/services";
+interface Props { s: Service; ask: string }
+const { s, ask } = Astro.props, k = s.kind;
+---
+<section class="solo" data-kind={k} data-open={SHOW[k].open} data-hour={SHOW[k].hour}>
+  <div class="view"><picture><source media="(min-width:861px)" srcset={`/room/${k}-wide.webp`} /><img src={`/room/${k}-tall.webp`} alt={`${s.name} on a tall window facing the sea`} width="640" height="900" fetchpriority="high" /></picture><canvas aria-hidden="true"></canvas>
+    <div class="say"><h1>{s.h1}</h1><p class="acts"><a class="btn" href={wa(ask)} rel="noopener">Ask on WhatsApp</a><a class="more" href={`tel:${SITE.tel}`}>Call the shop</a></p></div></div>
+  <form class="tools" aria-label={`Try ${s.name.toLowerCase()} in the room`}>
+    <label class="slide"><span>{ENDS[k][0]}</span><input class="r-open" type="range" min="0" max="100" value={SHOW[k].open * 100} aria-label="Open or close" /><span>{ENDS[k][1]}</span></label>
+    <label class="slide"><span>Time</span><input class="r-hour" type="range" min="6" max="21.5" step="0.05" value={SHOW[k].hour} aria-label="Time of day" /><output></output></label>
+    {k !== "pvc" && <fieldset class="cols"><legend class="vh">Colour</legend>{COLOURS.map(([n, c]) => <label title={n}><input type="radio" name="colour" value={c} aria-label={n} /><i style={`background:${c}`}></i></label>)}</fieldset>}
+  </form>
+</section>
+<p class="wrap big">{s.lead}</p>
+<script>
+  import { solo } from "../scene/solo";
+  solo();
+</script>

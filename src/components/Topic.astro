@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import Photo from "./Photo.astro";
+import Faq from "./Faq.astro";
+import { NAMES } from "../data/services";
+import { TOPICS } from "../data/topics";
+interface Props { path: string }
+const t = TOPICS.find((x) => x.path === Astro.props.path)!;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const by = { "@id": abs("/#shop") };
+const schema = [t.path === "/curtain-stitching/"
+  ? { "@type": "Service", name: t.name, serviceType: "Curtain stitching", description: t.description, url: abs(t.path), provider: by, areaServed: { "@type": "City", name: "Kozhikode", alternateName: "Calicut" } }
+  : { "@type": "Article", headline: t.h1, description: t.description, image: abs("/og.jpg"), author: by, publisher: by, mainEntityOfPage: abs(t.path), datePublished: "2026-12-30", dateModified: "2026-12-30" }];
+const trail: [string, string][] = [...(t.guide ? [["Guides", "/guides/"] as [string, string]] : []), [t.name, t.path]];
+const jump = t.sections.filter((s) => s.id);
+---
+<Base title={t.title} description={t.description} trail={trail} schema={schema}>
+  <div class:list={["wrap lead", t.photo ? "photo" : "one"]}><div><h1>{t.h1}</h1><p class="intro">{t.intro}</p></div>{t.photo && <Photo name={t.photo} eager caption />}</div>
+  <div class="wrap read"><article>{t.sections.map((s) => <section id={s.id}><h2>{s.h}</h2>{s.p.map((x) => <p set:html={x} />)}{s.list && <ul>{s.list.map((x) => <li set:html={x} />)}</ul>}</section>)}</article>
+    <aside>{jump.length > 0 && <><h2>Find your problem</h2><ul>{jump.map((s) => <li><a href={`#${s.id}`}>{s.h}</a></li>)}</ul></>}<h2>Read next</h2><ul>{t.related.map((p) => <li><a href={p}>{NAMES[p]}</a></li>)}</ul></aside></div>
+  <Faq items={t.faqs} />
+</Base>

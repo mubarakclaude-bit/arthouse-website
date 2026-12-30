@@ -1,0 +1,12 @@
+---
+---
+<head><meta name="viewport" content="width=device-width" /></head><body><canvas id="c" style="width:200px;height:150px"></canvas><script>
+import { Room } from "../scene/room"; import { SHOW, type Kind } from "../data/kinds"; import { compose } from "../scene/frame";
+const c=document.getElementById("c") as HTMLCanvasElement;
+const put=(n:string)=>new Promise<void>(ok=>c.toBlob(async b=>{await fetch("http://localhost:4392/"+n,{method:"POST",body:b});ok()},"image/webp",.82));
+(window as any).shoot=async()=>{const r=new Room(c,1);r.renderer.setPixelRatio(1);(window as any).R=r;
+ const hang=(k:Kind,open=SHOW[k].open,hour=SHOW[k].hour)=>{r.covers.forEach(v=>v.show=0);r.covers.set(k,{open,show:1});r.hour=hour};
+ for(const k of Object.keys(SHOW) as Kind[]){hang(k);r.resize(960,720);Object.assign(r.shot,{z:4.9,y:1.5,look:1.5,x:0});r.shift.set(0,0);r.render(.05);r.render(.05);await put(k+".webp");
+  r.resize(innerWidth>860?1600:640,innerWidth>860?760:900);compose(r,0,1,.16);r.render(.05);await put(k+(innerWidth>860?"-wide":"-tall")+".webp")}
+ hang("ripple",0,7);r.resize(1600,950);Object.assign(r.shot,{z:1.9,y:1.5,look:1.5,x:0});r.shift.set(0,0);r.render(.05);await put("home.webp");return "done"};
+</script></body>

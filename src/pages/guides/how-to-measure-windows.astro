@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const title = "How to Measure Windows for Curtains & Blinds | Arthouse", description = "Measure your windows for curtains or blinds in a few minutes. Where to hold the tape, what to write down and the mistakes to avoid, from Arthouse Kozhikode.";
+const schema = [{ "@type": "Article", headline: "How to measure your windows for curtains and blinds", description, image: abs("/og.jpg"), author: { "@id": abs("/#shop") }, publisher: { "@id": abs("/#shop") }, mainEntityOfPage: abs("/guides/how-to-measure-windows/"), datePublished: "2026-12-26", dateModified: "2026-12-26" }];
+const dim = (x1: number, y1: number, x2: number, y2: number, l: string, tx: number, ty: number) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#c42f36" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/><text x="${tx}" y="${ty}" font-size="17" font-weight="600" fill="#a8262c" text-anchor="middle">${l}</text>`;
+const wall = `<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#c42f36"/></marker></defs><path fill="#f0eeee" d="M0 0h400v360H0z"/><path fill="#8d5a3f" d="M0 330h400v30H0z"/><path fill="#7a4630" d="M108 88h184v164H108z"/><path fill="#bfe0f0" d="M122 102h156v136H122z"/>`;
+const figs = [
+  ["Curtains", wall + `<path d="M62 60h276" stroke="#555" stroke-width="5"/>` + dim(64, 42, 336, 42, "Track width", 200, 32) + dim(350, 62, 350, 328, "", 0, 0) + `<text x="372" y="200" font-size="17" font-weight="600" fill="#a8262c" text-anchor="middle" transform="rotate(90 372 200)">Track to floor</text>`],
+  ["Blind inside the frame", wall + dim(124, 126, 276, 126, "Width", 200, 150) + dim(200, 164, 200, 236, "Height", 236, 206)],
+  ["Blind outside the frame", wall + `<path d="M88 70h224v202H88z" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="6 5"/>` + dim(90, 54, 310, 54, "Width with overlap", 200, 42) + dim(328, 72, 328, 270, "", 0, 0) + `<text x="350" y="172" font-size="17" font-weight="600" fill="#a8262c" text-anchor="middle" transform="rotate(90 350 172)">Height with overlap</text>`],
+];
+---
+<Base title={title} description={description} trail={[["Guides", "/guides/"], ["How to measure your windows", "/guides/how-to-measure-windows/"]]} schema={schema}>
+  <div class="wrap lead one"><div><h1>How to measure your windows for curtains and blinds</h1><p class="intro">Use a steel tape, write width first and height second, and note whether you used inches or centimetres. Rough sizes are enough for an estimate. We take exact ones before we make anything.</p></div></div>
+  <section class="wrap"><h2>What to measure</h2><div class="figs">{figs.map(([n, svg]) => <figure><svg viewBox="0 0 400 360" role="img" aria-label={`Where to measure: ${n.toLowerCase()}`} set:html={svg} /><figcaption>{n}</figcaption></figure>)}</div></section>
+  <div class="wrap read"><article>
+    <section><h2>For curtains</h2><ol><li>Decide where the track will go: on the ceiling, or on the wall above the frame.</li><li>Measure the width of the track, not only the glass. Going past the frame on both sides lets the open curtain clear the window and cuts light at the edges.</li><li>Measure from the track down to the floor.</li></ol></section>
+    <section><h2>For a blind inside the frame</h2><ol><li>Measure the inside width at the top, middle and bottom, and write down the smallest.</li><li>Measure the inside height at the left and right.</li><li>Measure how deep the frame is, and look for handles or grilles that stick out.</li></ol></section>
+    <section><h2>For a blind outside the frame</h2><ol><li>Measure the outside of the frame.</li><li>Add some overlap on each side, and more if you want the room dark.</li><li>Check that there is flat wall above the frame for the brackets.</li></ol></section>
+    <section><h2>Mistakes to avoid</h2><ul><li>Mixing inches and centimetres in the same list</li><li>Measuring one window and assuming the rest are the same</li><li>Using a cloth tape, which stretches</li><li>Forgetting a switchboard, air conditioner or wardrobe door beside the window</li></ul></section>
+    <section><h2>Send us your sizes</h2><p>List your windows on the <a href="/contact/#sizes">contact page</a> and send them on WhatsApp in one message. A photo of each window helps too.</p></section>
+  </article></div>
+</Base>

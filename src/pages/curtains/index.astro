@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import Types from "../../components/Types.astro";
+import Photo from "../../components/Photo.astro";
+import Faq from "../../components/Faq.astro";
+import { SERVICES } from "../../data/services";
+const list = SERVICES.filter((s) => s.group === "curtains").map((s) => s.path);
+const rows = [["Pleated", "Formal, full folds", "Hidden track", "Bedrooms, living rooms"], ["Ripple fold", "Even, modern waves", "Special track", "Large windows, motors"], ["Eyelet", "Large round folds", "Visible rod", "Everyday rooms"], ["Sheer", "Light and airy", "Track or rod", "Day privacy"], ["Blackout", "Heavy and plain", "Ceiling track is best", "Sleep, TV rooms"], ["PVC outdoor", "Flat sheet", "Fixed to beam or wall", "Balconies, sit-outs"]];
+const head = ["Type", "Look", "Hangs from", "Best for"];
+const faqs: [string, string][] = [
+  ["Which curtain style is best for a living room?", "Ripple fold for a modern room with wide windows, pleated for a more classic room. Adding a sheer behind either one gives you daylight and privacy in the day."],
+  ["How long should curtains be?", "To the floor in most rooms, ending just above it so the hem stays clean. Where furniture stands below the window, a Roman blind is usually tidier than a short curtain."],
+  ["Do you stitch curtains to custom sizes?", "Yes. Every curtain is stitched to the measured size of your window."],
+];
+---
+<Base title="Curtains in Kozhikode (Calicut), Stitched to Size | Arthouse" description="Compare pleated, ripple fold, eyelet, sheer, blackout and PVC outdoor curtains, stitched to your window size at Arthouse in Pallikandy, Kozhikode." trail={[["Curtains", "/curtains/"]]}>
+  <div class="wrap lead photo"><div><h1>Curtains in Kozhikode, stitched to your window</h1><p class="intro">Our shop is in Pallikandy, Kozhikode (Calicut). Two choices decide how a curtain looks: the style at the top, which shapes the folds, and the cloth. Start with the style here, then choose the cloth at the shop.</p></div><Photo name="bedroom-curtains-pelmet" eager caption /></div>
+  <section class="wrap"><h2>Curtain types we make</h2><Types list={list} /></section>
+  <section class="wrap"><h2>Compare curtain styles</h2><div class="scroll"><table><thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((r) => <tr>{r.map((c, i) => i ? <td data-l={head[i]}>{c}</td> : <th scope="row">{c}</th>)}</tr>)}</tbody></table></div><p class="also">Next: <a href="/curtain-fabrics/">choose a fabric</a>, or see <a href="/curtain-stitching/">how we stitch</a>, <a href="/curtain-and-blind-prices/">how prices work</a> and <a href="/motorised-curtains/">motorised curtains</a>.</p></section>
+  <Faq items={faqs} title="Questions about curtains" />
+</Base>
